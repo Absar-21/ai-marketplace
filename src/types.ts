@@ -1,30 +1,19 @@
-export type PricingType = 'Free' | 'Free to Try' | 'Paid';
-
-export interface AITool {
+export interface AIToolData {
   id: string;
   name: string;
-  tagline: string;
+  slug?: string;
   description: string;
   category: string;
   pricing: string;
-  pricingType: PricingType;
-  aiScore: number;
-  easeRating: number;
-  qualityRating: number;
-  valueRating: number;
-  logoEmoji: string;
-  gradientBg: string;
-  isPopular?: boolean;
-  isTrending?: boolean;
-  bestFor: string;
-  suitableTasks: string[];
+  ai_score: number | null;
+  logo_url?: string;
+  website_url?: string;
+  features?: string[];
+  status?: string;
+  created_at?: string;
 }
 
-export interface CategoryItem {
+export interface SavedTool {
   id: string;
-  name: string;
-  icon: string;
-  description: string;
-  count: number;
-  exampleTask: string;
+  savedAt: string;
 }
