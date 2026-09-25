@@ -5,12 +5,10 @@ interface HeroProps {
 
 export default function Hero({ searchQuery, onSearchChange }: HeroProps) {
   const exampleSearches = [
-    "Make a birthday invitation",
-    "Write a resume",
-    "Create a logo",
-    "Edit photos",
-    "Generate code",
-    "Write an article"
+    "Create a birthday invitation",
+    "Make a video",
+    "Write an email",
+    "Research a topic"
   ];
 
   const handleExampleClick = (search: string) => {
@@ -24,9 +22,9 @@ export default function Hero({ searchQuery, onSearchChange }: HeroProps) {
   return (
     <section className="hero">
       <div className="hero-content">
-        <h1 className="hero-title">Find the Right AI Tool for Any Task</h1>
+        <h1 className="hero-title">Find the right AI for what you want to do</h1>
         <p className="hero-subtitle">
-          Discover, compare, and choose from hundreds of AI tools to get your work done faster
+          Discover, compare and explore AI tools in one place
         </p>
 
         <div className="hero-search">

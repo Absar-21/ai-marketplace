@@ -47,7 +47,7 @@ export default function Header() {
         <div className="header-left">
           <Link to="/" className="logo-link">
             <span className="logo-icon">🤖</span>
-            <span className="logo-text">AI Marketplace</span>
+            <span className="logo-text">AI-Hub</span>
           </Link>
         </div>
 

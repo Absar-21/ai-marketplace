@@ -2,117 +2,167 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { AIToolData } from '../types';
 
-interface ToolCardProps {
-  tool: AIToolData;
+// Brand color map — subtle accent per known tool brand
+const BRAND_COLORS: Record<string, { bg: string; border: string; text: string }> = {
+  chatgpt:      { bg: '#f0fdf4', border: '#86efac', text: '#166534' },
+  openai:       { bg: '#f0fdf4', border: '#86efac', text: '#166534' },
+  claude:       { bg: '#fff7ed', border: '#fdba74', text: '#9a3412' },
+  gemini:       { bg: '#eff6ff', border: '#93c5fd', text: '#1e40af' },
+  google:       { bg: '#eff6ff', border: '#93c5fd', text: '#1e40af' },
+  perplexity:   { bg: '#f0f9ff', border: '#7dd3fc', text: '#0c4a6e' },
+  midjourney:   { bg: '#fafafa', border: '#d4d4d4', text: '#404040' },
+  canva:        { bg: '#faf5ff', border: '#c4b5fd', text: '#5b21b6' },
+  copilot:      { bg: '#f8fafc', border: '#cbd5e1', text: '#334155' },
+  github:       { bg: '#f8fafc', border: '#cbd5e1', text: '#334155' },
+  runway:       { bg: '#fdf4ff', border: '#e9d5ff', text: '#6b21a8' },
+  grammarly:    { bg: '#f0fdf4', border: '#86efac', text: '#166534' },
+  notion:       { bg: '#fafafa', border: '#d4d4d4', text: '#404040' },
+  dall:         { bg: '#fff7ed', border: '#fcd34d', text: '#92400e' },
+  stable:       { bg: '#fff7ed', border: '#fdba74', text: '#9a3412' },
+};
+
+function getBrandAccent(name: string) {
+  const key = name.toLowerCase().trim();
+  for (const brand in BRAND_COLORS) {
+    if (key.includes(brand)) return BRAND_COLORS[brand];
+  }
+  return null;
 }
 
-export default function ToolCard({ tool }: ToolCardProps) {
-  const [imageError, setImageError] = useState(false);
-  const [imageLoading, setImageLoading] = useState(true);
+function ToolLogo({ name, logoUrl }: { name: string; logoUrl?: string }) {
+  const [imgError, setImgError] = useState(false);
+  const [imgLoading, setImgLoading] = useState(true);
+  const brand = getBrandAccent(name);
+  const initial = name.charAt(0).toUpperCase();
 
-  const {
-    name,
-    description,
-    category,
-    pricing,
-    ai_score,
-    logo_url,
-    website_url,
-    features
-  } = tool;
+  const logoStyle = brand
+    ? { background: brand.bg, border: `1px solid ${brand.border}` }
+    : undefined;
 
-  const shouldShowImage = Boolean(logo_url) && !imageError;
-
-  // Format AI score: score out of 100, or "Not rated" if missing/null
-  const formattedScore =
-    ai_score !== null && ai_score !== undefined
-      ? `${ai_score}/100`
-      : 'Not rated';
-
-  const toolDetailPath = `/tools/${tool.slug || tool.id}`;
+  if (logoUrl && !imgError) {
+    return (
+      <div className="tool-logo" style={logoStyle}>
+        {imgLoading && (
+          <span className="tool-logo-initial" style={brand ? { color: brand.text } : undefined}>
+            {initial}
+          </span>
+        )}
+        <img
+          src={logoUrl}
+          alt={`${name} logo`}
+          className={`tool-logo-img${imgLoading ? ' loading' : ''}`}
+          onLoad={() => setImgLoading(false)}
+          onError={() => { setImgError(true); setImgLoading(false); }}
+        />
+      </div>
+    );
+  }
 
   return (
-    <Link to={toolDetailPath} className="tool-card-link">
-      <div className="tool-card">
-        <div className="tool-card-header">
-          <div className="tool-logo">
-            {shouldShowImage ? (
-              <>
-                <img
-                  src={logo_url}
-                  alt={`${name} logo`}
-                  className={`tool-logo-img ${imageLoading ? 'loading' : ''}`}
-                  onLoad={() => setImageLoading(false)}
-                  onError={() => {
-                    setImageError(true);
-                    setImageLoading(false);
-                  }}
-                />
-                {imageLoading && (
-                  <div className="tool-logo-fallback">
-                    <svg className="ai-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      <path d="M2 17L12 22L22 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      <path d="M2 12L12 17L22 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </div>
-                )}
-              </>
-            ) : (
-              <div className="tool-logo-fallback">
-                <svg className="ai-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M2 17L12 22L22 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M2 12L12 17L22 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                </svg>
-              </div>
-            )}
-          </div>
-          <div className="tool-info">
-            <h3 className="tool-name">{name}</h3>
-            <span className="tool-category">{category}</span>
-          </div>
-        </div>
+    <div className="tool-logo" style={logoStyle}>
+      <span className="tool-logo-initial" style={brand ? { color: brand.text } : undefined}>
+        {initial}
+      </span>
+    </div>
+  );
+}
 
-        <p className="tool-description">{description}</p>
+interface ToolCardProps {
+  tool: AIToolData;
+  onSave?: (id: string, saved: boolean) => void;
+  onCompare?: (id: string, added: boolean) => void;
+  isSaved?: boolean;
+  isCompared?: boolean;
+}
 
-        {features && features.length > 0 && (
-          <div className="tool-features">
-            {features.slice(0, 3).map((feature, index) => (
-              <span key={index} className="feature-tag">
-                {feature}
-              </span>
-            ))}
-          </div>
-        )}
+export default function ToolCard({ tool, onSave, onCompare, isSaved = false, isCompared = false }: ToolCardProps) {
+  const { name, description, category, pricing, ai_score, logo_url, slug, id } = tool;
 
-        <div className="tool-meta">
-          <div className="tool-pricing">
-            <span className="meta-label">Pricing:</span>
-            <span className="meta-value">{pricing || 'Free'}</span>
-          </div>
-          <div className="tool-score">
-            <span className="meta-label">AI Score:</span>
-            <span className={`score-badge ${ai_score === null || ai_score === undefined ? 'unrated' : ''}`}>
-              {formattedScore}
-            </span>
-          </div>
-        </div>
+  const formattedScore =
+    ai_score !== null && ai_score !== undefined ? `${ai_score}/100` : null;
 
-        <div className="tool-actions" onClick={(e) => e.stopPropagation()}>
-          {website_url && (
-            <a
-              href={website_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-visit"
-              onClick={(e) => e.stopPropagation()}
-            >
-              Try Tool ↗
-            </a>
-          )}
+  const toolDetailPath = `/tools/${slug || id}`;
+
+  const handleSave = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (onSave) onSave(id, !isSaved);
+  };
+
+  const handleCompare = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (onCompare) onCompare(id, !isCompared);
+  };
+
+  return (
+    <div className="tool-card">
+      {/* Header: logo + name + meta */}
+      <div className="tool-card-header">
+        <ToolLogo name={name} logoUrl={logo_url} />
+        <div className="tool-info">
+          <h3 className="tool-name">{name}</h3>
+          <div className="tool-meta-row">
+            <span className="tool-category-pill">{category}</span>
+            <span className="tool-pricing-pill">{pricing || 'Free'}</span>
+          </div>
         </div>
       </div>
-    </Link>
+
+      {/* Description */}
+      <p className="tool-description">{description}</p>
+
+      {/* Score + Rating row */}
+      <div className="tool-score-row">
+        {formattedScore ? (
+          <div className="tool-ai-score" title="AI Score is a platform evaluation based on available tool information and criteria.">
+            <span className="score-label">AI Score</span>
+            <span className="score-value">{formattedScore}</span>
+          </div>
+        ) : (
+          <div className="tool-ai-score">
+            <span className="score-label">AI Score</span>
+            <span className="score-value unrated">Not rated</span>
+          </div>
+        )}
+        <div className="tool-rating">
+          <span className="rating-stars">☆☆☆☆☆</span>
+          <span className="rating-text">No ratings yet</span>
+        </div>
+      </div>
+
+      {/* Actions */}
+      <div className="tool-card-actions">
+        {onSave && (
+          <button
+            type="button"
+            className={`tc-btn tc-btn-save${isSaved ? ' saved' : ''}`}
+            onClick={handleSave}
+            aria-label={isSaved ? `Remove ${name} from My Tools` : `Save ${name} to My Tools`}
+            title={isSaved ? 'Saved to My Tools' : 'Save to My Tools'}
+          >
+            {isSaved ? '★' : '☆'}
+          </button>
+        )}
+        {onCompare && (
+          <button
+            type="button"
+            className={`tc-btn tc-btn-compare${isCompared ? ' added' : ''}`}
+            onClick={handleCompare}
+            aria-label={isCompared ? `Remove ${name} from Compare` : `Add ${name} to Compare`}
+            title={isCompared ? 'Added to Compare' : 'Compare'}
+          >
+            {isCompared ? '✓ Compare' : '+ Compare'}
+          </button>
+        )}
+        <Link
+          to={toolDetailPath}
+          className="tc-btn tc-btn-details"
+          aria-label={`View details for ${name}`}
+        >
+          View Details
+        </Link>
+      </div>
+    </div>
   );
 }

@@ -1,12 +1,12 @@
 const categories = [
-  { name: "Writing & Chat", icon: "✍️", count: 124 },
+  { name: "Chat", icon: "💬", count: 124 },
   { name: "Image Generation", icon: "🎨", count: 89 },
-  { name: "Video Editing", icon: "🎬", count: 67 },
-  { name: "Productivity", icon: "⚡", count: 156 },
-  { name: "Code Assistant", icon: "💻", count: 78 },
-  { name: "Voice & Audio", icon: "🎙️", count: 45 },
-  { name: "Data Analysis", icon: "📊", count: 92 },
-  { name: "Design Tools", icon: "🎯", count: 71 }
+  { name: "Video", icon: "🎬", count: 67 },
+  { name: "Writing", icon: "✍️", count: 156 },
+  { name: "Coding", icon: "💻", count: 78 },
+  { name: "Audio", icon: "🎙️", count: 45 },
+  { name: "Research", icon: "📚", count: 92 },
+  { name: "Presentations", icon: "📊", count: 71 }
 ];
 
 export default function Categories() {
