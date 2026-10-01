@@ -79,7 +79,7 @@ export default function ToolCard({ tool, onSave, onCompare, isSaved = false, isC
   const { name, description, category, pricing, ai_score, logo_url, slug, id } = tool;
 
   const formattedScore =
-    ai_score !== null && ai_score !== undefined ? `${ai_score}/100` : null;
+    ai_score !== null && ai_score !== undefined ? `${(ai_score / 10).toFixed(1)}/10` : null;
 
   const toolDetailPath = `/tools/${slug || id}`;
 

@@ -395,9 +395,9 @@ export default function ToolDetails() {
             <h3 className="sidebar-card-title">AI Score</h3>
             <div className="large-score-display">
               <span className="large-score-number">
-                {tool.ai_score !== null && tool.ai_score !== undefined ? tool.ai_score : 'NR'}
+                {tool.ai_score !== null && tool.ai_score !== undefined ? (tool.ai_score / 10).toFixed(1) : 'NR'}
               </span>
-              <span className="large-score-max">/100</span>
+              <span className="large-score-max">/10</span>
             </div>
             <p className="score-explanation-text">
               AI Score is a marketplace score based on available tool features, usability, and capabilities.

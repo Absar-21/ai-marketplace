@@ -16,25 +16,28 @@
 /* CSS Variables — Clean Professional Theme */
 :root {
   /* Base Colors */
-  --bg: #ffffff;
-  --bg-subtle: #f8f9fa;
+  --bg: #f7f8fa;
+  --bg-subtle: #f1f3f4;
   --bg-card: #ffffff;
-  --text: #4b5563;
-  --text-h: #111827;
-  --text-muted: #9ca3af;
+  --text: #5f6368;
+  --text-h: #202124;
+  --text-muted: #6b7280;
   --border: #e5e7eb;
-  --border-hover: #d1d5db;
+  --border-hover: #dadce0;
 
   /* Accent Colors — Restrained Professional */
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --accent-light: #eff6ff;
-  --accent-border: #93c5fd;
+  --accent: #1a73e8;
+  --accent-hover: #1557b0;
+  --accent-light: #e8f0fe;
+  --accent-border: rgba(26, 115, 232, 0.24);
 
   /* Semantic Colors */
-  --success: #10b981;
-  --success-bg: #d1fae5;
-  --warning: #f59e0b;
+  --success: #34a853;
+  --success-text: #137333;
+  --success-bg: #e6f4ea;
+  --success-light: #b7dfc3;
+  --warning: #f4b400;
+  --rating: #f4b400;
   --error: #ef4444;
 
   /* Shadows — Subtle Professional */
@@ -43,9 +46,9 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 
   /* Border Radius */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -2071,5 +2074,409 @@
   .section-header-flex {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* ============================================================
+   AI HUB — APP STORE THEME POLISH
+   ============================================================ */
+
+:root,
+:root:not([data-theme="light"]) {
+  /* Keep the marketplace's requested light palette consistent in all system modes. */
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --bg-subtle: #f1f3f4;
+  --bg-card: #ffffff;
+  --text: #5f6368;
+  --text-h: #202124;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --border-hover: #dadce0;
+  --accent: #1a73e8;
+  --accent-hover: #1557b0;
+  --accent-light: #e8f0fe;
+  --accent-border: rgba(26, 115, 232, 0.24);
+  --success: #34a853;
+  --success-text: #137333;
+  --success-bg: #e6f4ea;
+  --success-light: #b7dfc3;
+  --warning: #f4b400;
+  --rating: #f4b400;
+  --error: #b3261e;
+  --shadow-sm: 0 1px 2px rgba(32, 33, 36, 0.06);
+  --shadow-md: 0 4px 12px rgba(32, 33, 36, 0.09);
+  --shadow-lg: 0 12px 28px rgba(32, 33, 36, 0.12);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid rgba(26, 115, 232, 0.35);
+  outline-offset: 2px;
+}
+
+.header,
+:root:not([data-theme="light"]) .header {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--border);
+  box-shadow: 0 1px 2px rgba(32, 33, 36, 0.04);
+}
+
+.header-content {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.logo-text {
+  letter-spacing: -0.35px;
+}
+
+.nav-link {
+  border-radius: var(--radius-full);
+}
+
+.nav-link:hover,
+.mobile-menu-toggle:hover {
+  background: var(--accent-light);
+  color: var(--accent-hover);
+}
+
+.hero {
+  background: var(--bg);
+  padding-top: 72px;
+  padding-bottom: 84px;
+}
+
+.hero-title {
+  font-size: clamp(2.25rem, 4vw, 2.75rem);
+  letter-spacing: -0.8px;
+}
+
+.hero-subtitle {
+  color: var(--text);
+  font-size: 18px;
+}
+
+.hero-search {
+  gap: 10px;
+}
+
+.hero-search-input {
+  min-height: 58px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding-left: 22px;
+  box-shadow: 0 2px 8px rgba(32, 33, 36, 0.08);
+}
+
+.hero-search-input:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 3px 10px rgba(32, 33, 36, 0.1);
+}
+
+.hero-search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14), 0 2px 8px rgba(32, 33, 36, 0.07);
+}
+
+.hero-search-button,
+.btn-primary,
+.btn-visit,
+.btn-visit-tool,
+.tc-btn-details {
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  box-shadow: none;
+}
+
+.hero-search-button:hover,
+.btn-primary:hover,
+.btn-visit:hover,
+.btn-visit-tool:hover,
+.tc-btn-details:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 3px 8px rgba(21, 87, 176, 0.2);
+}
+
+.example-chip {
+  border-radius: var(--radius-full);
+}
+
+.page-container {
+  padding-top: 40px;
+  padding-bottom: 56px;
+}
+
+.section {
+  padding-top: 56px;
+  padding-bottom: 56px;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  letter-spacing: -0.35px;
+}
+
+.section-subtitle {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.tool-card,
+.compare-card,
+.tool-details-header,
+.details-section,
+.sidebar-card,
+.reviews-section,
+.auth-card,
+.category-card {
+  background: var(--bg-card);
+  border-color: var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.tool-card {
+  padding: 22px;
+  gap: 14px;
+  transition: box-shadow 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.tool-card-link:hover .tool-card,
+.tool-card:hover,
+.category-card:hover {
+  border-color: #c7d7f5;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.tool-logo,
+.compare-card-logo,
+.tool-details-logo {
+  background: #f8fafd;
+  border-color: #e1e7f0;
+  border-radius: 14px;
+}
+
+.tool-logo-initial {
+  color: var(--accent-hover);
+}
+
+.tool-name,
+.compare-tool-name {
+  color: var(--text-h);
+  letter-spacing: -0.2px;
+}
+
+.tool-category-pill,
+.tool-pricing-pill,
+.tool-category-badge,
+.feature-tag,
+.badge,
+.score-badge,
+.pricing-tag {
+  border-radius: var(--radius-full);
+}
+
+.tool-pricing-pill,
+.pricing-badge,
+.pricing-tag,
+.feature-check,
+.status-badge-published {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.feature-check {
+  color: var(--success-text);
+}
+
+.score-badge,
+.tool-category-pill,
+.tool-category-badge,
+.badge {
+  background: var(--accent-light);
+  color: var(--accent-hover);
+  border-color: var(--accent-border);
+}
+
+.score-value,
+.large-score-number,
+.compare-attr-value.score-highlight {
+  color: var(--accent-hover);
+}
+
+.score-label,
+.meta-label,
+.compare-attr-label {
+  color: #5f6368;
+}
+
+.rating-stars,
+.review-stars {
+  color: var(--rating);
+}
+
+.tc-btn,
+.btn-secondary,
+.btn-outline,
+.btn-outline-sm,
+.form-control,
+.modal-content,
+.compare-top-bar,
+.review-card,
+.auth-card {
+  border-radius: var(--radius-md);
+}
+
+.tc-btn {
+  min-height: 42px;
+}
+
+.tc-btn:hover,
+.btn-secondary:hover {
+  background: var(--accent-light);
+  border-color: var(--accent-border);
+  color: var(--accent-hover);
+}
+
+.tc-btn-details:hover,
+.tc-btn-compare.added {
+  color: #fff;
+}
+
+.tc-btn-save.saved {
+  color: #a86400;
+  border-color: #f4b400;
+  background: #fff8e1;
+}
+
+.compare-top-bar {
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.compare-card {
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.compare-card:hover {
+  border-color: #c7d7f5;
+  box-shadow: var(--shadow-md);
+}
+
+.compare-attribute {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-attribute:last-of-type {
+  border-bottom: 0;
+}
+
+.form-control,
+.hero-search-input {
+  color: var(--text-h);
+}
+
+.form-control::placeholder,
+.hero-search-input::placeholder {
+  color: #6b7280;
+  opacity: 1;
+}
+
+.footer {
+  background: #fff;
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    padding: 12px 18px;
+    gap: 16px;
+  }
+
+  .hero {
+    padding: 52px 18px 60px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 7vw, 2.5rem);
+  }
+
+  .hero-search-input {
+    border-radius: var(--radius-md);
+  }
+
+  .hero-search-button {
+    min-height: 50px;
+  }
+
+  .hero-search-clear {
+    top: 15px;
+    right: 14px;
+  }
+
+  .page-container {
+    padding: 32px 18px 44px;
+  }
+
+  .section {
+    padding: 44px 18px;
+  }
+
+  .tool-card,
+  .compare-card {
+    padding: 18px;
+  }
+
+  .compare-cards-grid {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-text {
+    font-size: 20px;
+  }
+
+  .tool-card-actions {
+    gap: 6px;
+  }
+
+  .tc-btn {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .tool-details-header,
+  .details-section,
+  .reviews-section {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

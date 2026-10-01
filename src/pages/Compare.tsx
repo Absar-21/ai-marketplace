@@ -156,7 +156,7 @@ export default function Compare() {
               <div className="compare-attribute">
                 <span className="compare-attr-label">AI Score</span>
                 <div className="compare-attr-value score-highlight">
-                  {tool.ai_score !== null && tool.ai_score !== undefined ? `${tool.ai_score}/100` : 'Not rated'}
+                  {tool.ai_score !== null && tool.ai_score !== undefined ? `${(tool.ai_score / 10).toFixed(1)}/10` : 'Not rated'}
                 </div>
               </div>
 
@@ -241,7 +241,7 @@ export default function Compare() {
                       <strong>{tool.name}</strong>
                       <span className="tool-category-badge">{tool.category}</span>
                       <span className="text-muted" style={{ fontSize: '0.85rem' }}>
-                        AI Score: {tool.ai_score ?? 'NR'}/100
+                        AI Score: {tool.ai_score !== null && tool.ai_score !== undefined ? `${(tool.ai_score / 10).toFixed(1)}/10` : 'NR'}
                       </span>
                     </div>
                     <button
