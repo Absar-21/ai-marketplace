@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { getToolLogoUrl } from '../lib/toolLogo';
 import type { AIToolData } from '../types';
 
 // Brand color map — subtle accent per known tool brand
@@ -29,17 +30,18 @@ function getBrandAccent(name: string) {
   return null;
 }
 
-function ToolLogo({ name, logoUrl }: { name: string; logoUrl?: string }) {
+function ToolLogo({ name, logoUrl, websiteUrl }: { name: string; logoUrl?: string; websiteUrl?: string }) {
   const [imgError, setImgError] = useState(false);
   const [imgLoading, setImgLoading] = useState(true);
   const brand = getBrandAccent(name);
   const initial = name.charAt(0).toUpperCase();
+  const resolvedLogoUrl = getToolLogoUrl(logoUrl, websiteUrl);
 
   const logoStyle = brand
     ? { background: brand.bg, border: `1px solid ${brand.border}` }
     : undefined;
 
-  if (logoUrl && !imgError) {
+  if (resolvedLogoUrl && !imgError) {
     return (
       <div className="tool-logo" style={logoStyle}>
         {imgLoading && (
@@ -48,7 +50,7 @@ function ToolLogo({ name, logoUrl }: { name: string; logoUrl?: string }) {
           </span>
         )}
         <img
-          src={logoUrl}
+          src={resolvedLogoUrl}
           alt={`${name} logo`}
           className={`tool-logo-img${imgLoading ? ' loading' : ''}`}
           onLoad={() => setImgLoading(false)}
@@ -76,7 +78,7 @@ interface ToolCardProps {
 }
 
 export default function ToolCard({ tool, onSave, onCompare, isSaved = false, isCompared = false }: ToolCardProps) {
-  const { name, description, category, pricing, ai_score, logo_url, slug, id } = tool;
+  const { name, description, category, pricing, ai_score, logo_url, website_url, slug, id } = tool;
 
   const formattedScore =
     ai_score !== null && ai_score !== undefined ? `${(ai_score / 10).toFixed(1)}/10` : null;
@@ -99,7 +101,7 @@ export default function ToolCard({ tool, onSave, onCompare, isSaved = false, isC
     <div className="tool-card">
       {/* Header: logo + name + meta */}
       <div className="tool-card-header">
-        <ToolLogo name={name} logoUrl={logo_url} />
+        <ToolLogo name={name} logoUrl={logo_url} websiteUrl={website_url} />
         <div className="tool-info">
           <h3 className="tool-name">{name}</h3>
           <div className="tool-meta-row">

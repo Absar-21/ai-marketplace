@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { getToolLogoUrl } from '../lib/toolLogo';
 import type { AIToolData } from '../types';
 
 interface Review {
@@ -218,6 +219,8 @@ export default function ToolDetails() {
     );
   }
 
+  const resolvedLogoUrl = getToolLogoUrl(tool.logo_url, tool.website_url);
+
   return (
     <div className="page-container tool-details-page">
       <div className="breadcrumbs">
@@ -231,18 +234,15 @@ export default function ToolDetails() {
       <div className="tool-details-header">
         <div className="tool-details-main-info">
           <div className="tool-details-logo">
-            {tool.logo_url && !imageError ? (
+            {resolvedLogoUrl && !imageError ? (
               <img
-                src={tool.logo_url}
+                src={resolvedLogoUrl}
                 alt={`${tool.name} logo`}
                 onError={() => setImageError(true)}
               />
             ) : (
-              <div className="tool-icon-fallback">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z" />
-                  <path d="M12 6v6l4 2" />
-                </svg>
+              <div className="tool-icon-fallback" aria-label={`${tool.name} logo unavailable`}>
+                {tool.name.charAt(0).toUpperCase()}
               </div>
             )}
           </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { getToolLogoUrl } from '../lib/toolLogo';
 import type { AIToolData } from '../types';
 
 export default function Compare() {
@@ -143,10 +144,24 @@ export default function Compare() {
 
               <div className="compare-card-header">
                 <div className="compare-card-logo">
-                  {tool.logo_url ? (
-                    <img src={tool.logo_url} alt={tool.name} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                  {getToolLogoUrl(tool.logo_url, tool.website_url) ? (
+                    <>
+                      <img
+                        src={getToolLogoUrl(tool.logo_url, tool.website_url)}
+                        alt={`${tool.name} logo`}
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                          e.currentTarget.nextElementSibling?.classList.add('visible');
+                        }}
+                      />
+                      <div className="compare-logo-fallback" aria-label={`${tool.name} logo unavailable`}>
+                        {tool.name.charAt(0).toUpperCase()}
+                      </div>
+                    </>
                   ) : (
-                    <div className="tool-icon-fallback">🤖</div>
+                    <div className="tool-icon-fallback" aria-label={`${tool.name} logo unavailable`}>
+                      {tool.name.charAt(0).toUpperCase()}
+                    </div>
                   )}
                 </div>
                 <h3 className="compare-tool-name">{tool.name}</h3>

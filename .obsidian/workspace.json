@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "651cf6c8eab0fe28",
+        "id": "5f402d5ee4a835e1",
         "type": "tabs",
         "children": [
           {
-            "id": "dd609a5f0fe97638",
+            "id": "029c28bff52e41d6",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -16,8 +16,19 @@
               "icon": "lucide-git-fork",
               "title": "Graph view"
             }
+          },
+          {
+            "id": "03831cc23aeabad3",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -79,7 +90,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "c3a1da4f0fc9c726",
@@ -181,8 +193,10 @@
       "bases:Create new base": false
     }
   },
-  "active": "dd609a5f0fe97638",
+  "active": "03831cc23aeabad3",
   "lastOpenFiles": [
+    "Untitled 1.md",
+    "Untitled",
     "node_modules/react-router/docs/explanation/race-conditions.md",
     "Untitled.md"
   ]

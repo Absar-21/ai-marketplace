@@ -9,7 +9,6 @@ const featuredTools: AIToolData[] = [
     category: 'Writing & Chat',
     pricing: 'Free / $20/mo',
     ai_score: 92,
-    logo_url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/ChatGPT_logo.svg/240px-ChatGPT_logo.svg.png',
     website_url: 'https://chatgpt.com',
     features: ['Natural Conversations', 'Drafting & Editing', 'Coding Assistance', 'Task Automation']
   },
