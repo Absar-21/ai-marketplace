@@ -160,7 +160,11 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql IMMUTABLE;
 
-CREATE OR REPLACE FUNCTION check_duplicate_tool(
+-- The old version returned existing_id as UUID; drop it so the return
+-- type can change to TEXT (ai_tools.id may not be a UUID).
+DROP FUNCTION IF EXISTS check_duplicate_tool(TEXT, TEXT);
+
+CREATE FUNCTION check_duplicate_tool(
   p_name TEXT,
   p_domain TEXT
 )
