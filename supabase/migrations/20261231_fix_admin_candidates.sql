@@ -136,6 +136,11 @@ CREATE POLICY "Admins can manage discovery sources"
   );
 
 -- 4. Let admins publish an approved candidate into ai_tools.
+-- Table-level grants are required in addition to the RLS policy below;
+-- without the INSERT grant, approving fails with
+-- "permission denied for table ai_tools".
+GRANT INSERT ON TABLE ai_tools TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
 -- (Policies are inert if RLS is disabled on ai_tools; public read is untouched.)
 DROP POLICY IF EXISTS "Admins can insert tools" ON ai_tools;
 CREATE POLICY "Admins can insert tools"
