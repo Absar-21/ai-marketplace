@@ -9,7 +9,9 @@ import CategoriesPage from './pages/CategoriesPage';
 import ListYourTool from './pages/ListYourTool';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import AIDiscovery from './pages/admin/AIDiscovery';
 import ProtectedRoute from './components/ProtectedRoute';
+import AdminRoute from './components/AdminRoute';
 import './App.css';
 
 function App() {
@@ -26,6 +28,7 @@ function App() {
           <Route path="/list-your-tool" element={<ListYourTool />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
+          <Route path="/admin/ai-discovery" element={<AdminRoute><AIDiscovery /></AdminRoute>} />
         </Routes>
       </main>
       <Footer />

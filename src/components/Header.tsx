@@ -96,6 +96,16 @@ export default function Header() {
             List Your AI
           </Link>
 
+          {/* Admin link - only visible to admin users */}
+          {user?.user_metadata?.role === 'admin' && (
+            <Link
+              to="/admin/ai-discovery"
+              className={`nav-link ${location.pathname.startsWith('/admin') ? 'active' : ''}`}
+            >
+              Admin
+            </Link>
+          )}
+
           {/* Auth section */}
           {!authLoading && (
             user ? (
