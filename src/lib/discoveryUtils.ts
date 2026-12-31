@@ -65,11 +65,11 @@ export function categorizeTool(description: string, keywords: string[] = []): st
   const text = `${description} ${keywords.join(' ')}`.toLowerCase();
 
   const categories = [
-    { name: 'Image', keywords: ['image', 'visual', 'photo', 'design', 'art', 'midjourney', 'dalle', 'stable diffusion'] },
+    { name: 'Image Generation', keywords: ['image', 'visual', 'photo', 'design', 'art', 'midjourney', 'dalle', 'stable diffusion'] },
     { name: 'Video', keywords: ['video', 'animation', 'film', 'movie', 'runway'] },
     { name: 'Coding', keywords: ['code', 'programming', 'developer', 'coding', 'cursor', 'copilot', 'github'] },
     { name: 'Writing', keywords: ['writing', 'text', 'content', 'grammar', 'blog', 'article', 'grammarly'] },
-    { name: 'Chatbot', keywords: ['chat', 'conversation', 'assistant', 'gpt', 'claude', 'gemini', 'perplexity'] },
+    { name: 'Chat', keywords: ['chat', 'conversation', 'assistant', 'gpt', 'claude', 'gemini', 'perplexity'] },
     { name: 'Audio', keywords: ['audio', 'voice', 'speech', 'music', 'sound', 'elevenlabs'] },
     { name: 'Research', keywords: ['research', 'science', 'analysis', 'data', 'academic'] },
     { name: 'Productivity', keywords: ['productivity', 'workflow', 'automation', 'task', 'notion'] },

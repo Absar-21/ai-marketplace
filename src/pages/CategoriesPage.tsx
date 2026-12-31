@@ -62,6 +62,17 @@ export default function CategoriesPage() {
     return counts;
   }, [tools]);
 
+  const allCategories = useMemo(() => {
+    const extra = Array.from(
+      new Set(
+        tools
+          .map((tool) => tool.category?.trim())
+          .filter((cat): cat is string => Boolean(cat) && !CATEGORIES.includes(cat as string))
+      )
+    );
+    return [...CATEGORIES, ...extra];
+  }, [tools]);
+
   const filteredTools = useMemo(() => {
     if (selectedCategory === 'All') return tools;
     return tools.filter((t) => t.category === selectedCategory);
@@ -92,10 +103,10 @@ export default function CategoriesPage() {
         >
           <div className="category-icon">🌐</div>
           <div className="category-name">All Tools</div>
-          <div className="category-count">{categoryCounts['All'] || 0} tools</div>
+          <div className="category-count">{loading ? '…' : `${categoryCounts['All'] || 0} ${categoryCounts['All'] === 1 ? 'tool' : 'tools'}`}</div>
         </button>
 
-        {CATEGORIES.map((cat) => (
+        {allCategories.map((cat) => (
           <button
             key={cat}
             type="button"
@@ -104,7 +115,7 @@ export default function CategoriesPage() {
           >
             <div className="category-icon">{getCategoryIcon(cat)}</div>
             <div className="category-name">{cat}</div>
-            <div className="category-count">{categoryCounts[cat] || 0} tools</div>
+            <div className="category-count">{loading ? '…' : `${categoryCounts[cat] || 0} ${categoryCounts[cat] === 1 ? 'tool' : 'tools'}`}</div>
           </button>
         ))}
       </div>
@@ -112,7 +123,7 @@ export default function CategoriesPage() {
       <div className="section-header" style={{ marginTop: '3rem' }}>
         <h2 className="section-title">
           {selectedCategory === 'All' ? 'All AI Tools' : selectedCategory}
-          <span className="badge">{filteredTools.length} tools</span>
+          <span className="badge">{loading ? 'Loading…' : `${filteredTools.length} ${filteredTools.length === 1 ? 'tool' : 'tools'}`}</span>
         </h2>
       </div>
 

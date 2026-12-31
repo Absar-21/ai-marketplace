@@ -341,11 +341,11 @@ function categorizeTool(description: string, topics: string[]): string {
   const desc = (description || '').toLowerCase();
   const allText = desc + ' ' + (topics || []).join(' ');
 
-  if (allText.match(/image|visual|photo|design|art|midjourney|dalle/)) return 'Image';
+  if (allText.match(/image|visual|photo|design|art|midjourney|dalle/)) return 'Image Generation';
   if (allText.match(/video|animation|film|movie/)) return 'Video';
   if (allText.match(/code|programming|developer|coding|cursor|copilot/)) return 'Coding';
   if (allText.match(/writing|text|content|grammar|blog|article/)) return 'Writing';
-  if (allText.match(/chat|conversation|assistant|gpt|claude/)) return 'Chatbot';
+  if (allText.match(/chat|conversation|assistant|gpt|claude/)) return 'Chat';
   if (allText.match(/audio|voice|speech|music|sound/)) return 'Audio';
   if (allText.match(/research|science|analysis|data/)) return 'Research';
   if (allText.match(/productivity|workflow|automation|task/)) return 'Productivity';

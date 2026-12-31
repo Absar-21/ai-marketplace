@@ -141,7 +141,7 @@ export default function SupabaseTools({
       <div className="section-header">
         <h2 className="section-title">
           Explore AI Tools
-          <span className="badge">{filteredTools.length} tools</span>
+          <span className="badge">{loading ? 'Loading…' : `${filteredTools.length} ${filteredTools.length === 1 ? 'tool' : 'tools'}`}</span>
         </h2>
         <p className="section-subtitle">
           Discover verified AI tools curated by capability and AI Score
