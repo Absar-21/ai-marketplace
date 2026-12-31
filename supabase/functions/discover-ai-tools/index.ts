@@ -150,16 +150,26 @@ serve(async (req) => {
       // Process each source
       for (const source of sourcesToProcess) {
         try {
-          const candidates = await discoverFromSource(source, supabase);
+          const discovered = await discoverFromSource(source, supabase);
+          // The same repo can match several search queries; process it once.
+          const seen = new Set<string>();
+          const candidates = discovered.filter((candidate) => {
+            const key = `${candidate.source}:${candidate.source_id || candidate.domain || candidate.name.toLowerCase()}`;
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
           stats.items_found += candidates.length;
 
           for (const candidate of candidates) {
             const result = await processCandidate(candidate, supabase);
 
-            if (result === 'new') stats.items_new++;
-            else if (result === 'duplicate') stats.items_duplicate++;
+            if (result === 'duplicate') stats.items_duplicate++;
             else if (result === 'rejected') stats.items_rejected++;
-            else if (result === 'pending') stats.items_pending++;
+            else if (result === 'pending') {
+              stats.items_pending++;
+              stats.items_new++;
+            }
           }
 
           // Update source last run time if real DB record
@@ -237,13 +247,15 @@ async function discoverFromGitHub(config: Record<string, any>): Promise<ToolCand
     'ai assistant stars:>10000',
     'ai productivity stars:>5000',
     'ai image generation stars:>5000',
-    'ai code assistant stars:>5000'
+    'ai code assistant stars:>5000',
+    'ai video stars:>5000',
+    'ai writing stars:>5000'
   ];
 
   for (const query of queries) {
     try {
       const response = await fetch(
-        `https://api.github.com/search/repositories?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=10`,
+        `https://api.github.com/search/repositories?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=20`,
         {
           headers: {
             'Accept': 'application/vnd.github.v3+json',
@@ -331,7 +343,7 @@ function isLikelyFamousProduct(repo: any): boolean {
 
   // Check for product indicators in description
   const desc = repo.description.toLowerCase();
-  const productKeywords = ['platform', 'tool', 'app', 'application', 'service', 'assistant'];
+  const productKeywords = ['platform', 'tool', 'app', 'application', 'service', 'assistant', 'ai', 'model', 'generator', 'editor', 'chat', 'agent', 'automation', 'framework'];
   const hasProductKeyword = productKeywords.some(kw => desc.includes(kw));
 
   return hasProductKeyword;

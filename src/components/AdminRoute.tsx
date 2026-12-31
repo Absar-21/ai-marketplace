@@ -23,7 +23,11 @@ export default function AdminRoute({ children }: AdminRouteProps) {
 
   // Check if user is authenticated and is an admin
   // Assuming admin role is stored in user metadata
-  const isAdmin = user?.user_metadata?.role === 'admin';
+  const isAdmin =
+    user?.user_metadata?.role === 'admin' ||
+    user?.app_metadata?.role === 'admin' ||
+    user?.user_metadata?.is_admin === true ||
+    user?.app_metadata?.is_admin === true;
 
   if (!user) {
     return <Navigate to="/login" replace />;

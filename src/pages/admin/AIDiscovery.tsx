@@ -11,28 +11,49 @@ export default function AIDiscovery() {
   const [error, setError] = useState<string | null>(null);
   const [selectedStatus, setSelectedStatus] = useState<'pending' | 'approved' | 'rejected' | 'duplicate'>('pending');
   const [runningDiscovery, setRunningDiscovery] = useState(false);
+  const [statusCounts, setStatusCounts] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    loadCandidates();
+    loadCandidates(selectedStatus);
     loadRuns();
+    loadStatusCounts();
   }, [selectedStatus]);
 
-  async function loadCandidates() {
+  async function loadCandidates(status: typeof selectedStatus = selectedStatus) {
     try {
       setLoading(true);
+      setError(null);
       const { data, error: fetchError } = await supabase
         .from('ai_tool_candidates')
         .select('*')
-        .eq('status', selectedStatus)
+        .eq('status', status)
         .order('discovered_at', { ascending: false });
 
       if (fetchError) throw fetchError;
       setCandidates(data || []);
     } catch (err: any) {
-      setError(err.message);
+      setCandidates([]);
+      setError(
+        `Could not load ${status} candidates: ${err.message}. ` +
+        'If this mentions permission or row-level security, run the latest Supabase migration ' +
+        '(supabase/migrations/20261231_fix_admin_candidates.sql) in the Supabase SQL Editor, then sign out and sign in again.'
+      );
     } finally {
       setLoading(false);
     }
+  }
+
+  async function loadStatusCounts() {
+    const statuses = ['pending', 'approved', 'rejected', 'duplicate'] as const;
+    const counts: Record<string, number> = {};
+    for (const status of statuses) {
+      const { count, error: countError } = await supabase
+        .from('ai_tool_candidates')
+        .select('id', { count: 'exact', head: true })
+        .eq('status', status);
+      counts[status] = countError ? 0 : (count || 0);
+    }
+    setStatusCounts(counts);
   }
 
   async function loadRuns() {
@@ -47,6 +68,10 @@ export default function AIDiscovery() {
       setRuns(data || []);
     } catch (err: any) {
       console.error('Error loading runs:', err);
+      setError(
+        `Could not load discovery runs: ${err.message}. ` +
+        'Run supabase/migrations/20261231_fix_admin_candidates.sql in the Supabase SQL Editor if the discovery tables or policies are missing.'
+      );
     }
   }
 
@@ -79,8 +104,10 @@ export default function AIDiscovery() {
 
       alert(`Discovery completed!\nFound: ${data.stats.items_found}\nNew: ${data.stats.items_new}\nDuplicates: ${data.stats.items_duplicate}\nPending: ${data.stats.items_pending}`);
 
-      await loadCandidates();
+      setSelectedStatus('pending');
+      await loadCandidates('pending');
       await loadRuns();
+      await loadStatusCounts();
     } catch (err: any) {
       setError(err.message);
       alert(`Discovery failed: ${err.message}`);
@@ -96,6 +123,7 @@ export default function AIDiscovery() {
         .from('ai_tools')
         .insert({
           name: candidate.name,
+          slug: candidate.name.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),
           description: candidate.description,
           website_url: candidate.website_url,
           logo_url: candidate.logo_url,
@@ -121,6 +149,7 @@ export default function AIDiscovery() {
 
       alert(`✓ ${candidate.name} has been approved and published!`);
       await loadCandidates();
+      await loadStatusCounts();
     } catch (err: any) {
       alert(`Error approving tool: ${err.message}`);
     }
@@ -142,6 +171,7 @@ export default function AIDiscovery() {
 
       alert(`✓ ${candidate.name} has been rejected`);
       await loadCandidates();
+      await loadStatusCounts();
     } catch (err: any) {
       alert(`Error rejecting tool: ${err.message}`);
     }
@@ -161,6 +191,7 @@ export default function AIDiscovery() {
 
       alert(`✓ ${candidate.name} marked as duplicate`);
       await loadCandidates();
+      await loadStatusCounts();
     } catch (err: any) {
       alert(`Error marking duplicate: ${err.message}`);
     }
@@ -288,7 +319,7 @@ export default function AIDiscovery() {
                 transition: 'all 0.2s'
               }}
             >
-              {status.charAt(0).toUpperCase() + status.slice(1)}
+              {status.charAt(0).toUpperCase() + status.slice(1)} ({statusCounts[status] ?? 0})
             </button>
           ))}
         </div>
@@ -345,9 +376,32 @@ export default function AIDiscovery() {
               border: '1px solid var(--border)',
               borderRadius: 'var(--radius-md)'
             }}>
-              <p style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>
+              <p style={{ color: 'var(--text-muted)', fontSize: '1rem', marginBottom: '1rem' }}>
                 No {selectedStatus} candidates
               </p>
+              {selectedStatus === 'pending' && !error && (
+                <>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.9375rem', marginBottom: '1.5rem' }}>
+                    Pending candidates only appear after discovery runs. Click Run Discovery to search for new AI tools.
+                  </p>
+                  <button
+                    onClick={runDiscovery}
+                    disabled={runningDiscovery}
+                    style={{
+                      background: runningDiscovery ? 'var(--text-muted)' : 'var(--accent)',
+                      color: 'white',
+                      padding: '0.75rem 1.5rem',
+                      border: 'none',
+                      borderRadius: 'var(--radius-md)',
+                      fontWeight: '600',
+                      cursor: runningDiscovery ? 'not-allowed' : 'pointer',
+                      fontSize: '0.9375rem'
+                    }}
+                  >
+                    {runningDiscovery ? '⏳ Running Discovery...' : '🔍 Run Discovery'}
+                  </button>
+                </>
+              )}
             </div>
           ) : (
             <div style={{
