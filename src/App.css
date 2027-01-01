@@ -2639,3 +2639,7 @@ input[type="search"], input[type="url"], textarea, select {
 .footer { background: #ffffff; border-top: 2px solid #111111; }
 .footer-title, .footer-heading { font-weight: 900; text-transform: uppercase; }
 .modal-backdrop { background: rgba(17, 17, 17, 0.55); }
+
+/* Neo-brutalist polish: square corners everywhere, solid sticky header */
+*:not(.spinner):not(.spinner-sm) { border-radius: 0 !important; }
+.header { background: #ffffff !important; z-index: 1000; }
