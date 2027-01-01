@@ -47,7 +47,7 @@ export default function RecommendedTools() {
           .from('ai_tools')
           .select('id, name, slug, description, category, pricing, website_url, logo_url, features, ai_score, status, created_at')
           .eq('status', 'published')
-          .order('ai_score', { ascending: false });
+          .order('ai_score', { ascending: false, nullsFirst: false });
 
         if (favoriteCategories.length > 0) {
           query = query.in('category', favoriteCategories);

@@ -15,7 +15,7 @@ export default function FeaturedTools() {
           'id, name, slug, description, category, pricing, website_url, logo_url, features, ai_score, status, created_at'
         )
         .eq('status', 'published')
-        .order('ai_score', { ascending: false })
+        .order('ai_score', { ascending: false, nullsFirst: false })
         .limit(6);
 
       if (error) {

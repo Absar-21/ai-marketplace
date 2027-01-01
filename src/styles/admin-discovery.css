@@ -437,3 +437,11 @@
     font-size: 0.875rem;
   }
 }
+
+/* Neo-brutalist theme: white background, black borders, blue shadows */
+.admin-header { border-bottom: 2px solid #111111; }
+.admin-header h1 { font-weight: 900; color: #111111; }
+.btn-primary { background: #2563eb; border: 2px solid #111111; border-radius: 0; box-shadow: 4px 4px 0 #111111; font-weight: 800; }
+.btn-primary:hover:not(:disabled) { background: #1d4ed8; box-shadow: 5px 5px 0 #111111; }
+.error-banner { border: 2px solid #111111; border-radius: 0; box-shadow: 4px 4px 0 #2563eb; }
+.discovery-runs { background: #ffffff; border: 2px solid #111111; border-radius: 0; box-shadow: 6px 6px 0 #2563eb; }
