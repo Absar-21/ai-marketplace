@@ -9,6 +9,8 @@ export interface AIToolData {
   logo_url?: string;
   website_url?: string;
   features?: string[];
+  pricing_details?: string;
+  specifications?: Record<string, string>;
   status?: string;
   created_at?: string;
 }

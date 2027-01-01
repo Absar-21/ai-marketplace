@@ -7,9 +7,10 @@ import type { AIToolData } from '../types';
 interface Review {
   id: string;
   author: string;
-  rating: number;
-  date: string;
-  comment: string;
+  source?: string;
+  source_url?: string;
+  rating: number | null;
+  summary: string;
 }
 
 export default function ToolDetails() {
@@ -21,23 +22,7 @@ export default function ToolDetails() {
   const [isCompared, setIsCompared] = useState(false);
   const [imageError, setImageError] = useState(false);
 
-  // Mock reviews for UI presentation (safe client-side only)
-  const [reviews] = useState<Review[]>([
-    {
-      id: '1',
-      author: 'Alex M.',
-      rating: 5,
-      date: '2 weeks ago',
-      comment: 'Incredible tool! Speeds up my workflow significantly and the quality of output is top notch.'
-    },
-    {
-      id: '2',
-      author: 'Sarah K.',
-      rating: 4,
-      date: '1 month ago',
-      comment: 'Very easy to use for beginners. Great features and simple user interface.'
-    }
-  ]);
+  const [reviews, setReviews] = useState<Review[]>([]);
 
   // Review form state (demo mode)
   const [showReviewForm, setShowReviewForm] = useState(false);
@@ -59,7 +44,7 @@ export default function ToolDetails() {
 
         let query = supabase
           .from('ai_tools')
-          .select('id, name, slug, description, category, pricing, website_url, logo_url, features, ai_score, status, created_at')
+          .select('id, name, slug, description, category, pricing, pricing_details, specifications, website_url, logo_url, features, ai_score, status, created_at')
           .eq('status', 'published');
 
         if (isNumericId) {
@@ -68,7 +53,23 @@ export default function ToolDetails() {
           query = query.eq('slug', normalizedSlug);
         }
 
-        const { data, error: fetchError } = await query.maybeSingle();
+        let { data, error: fetchError } = await query.maybeSingle();
+
+        // Fallback if pricing_details/specifications columns are not added yet
+        if (fetchError) {
+          let fallbackQuery = supabase
+            .from('ai_tools')
+            .select('id, name, slug, description, category, pricing, website_url, logo_url, features, ai_score, status, created_at')
+            .eq('status', 'published');
+          if (isNumericId) {
+            fallbackQuery = fallbackQuery.or(`slug.eq.${normalizedSlug},id.eq.${Number(normalizedSlug)}`);
+          } else {
+            fallbackQuery = fallbackQuery.eq('slug', normalizedSlug);
+          }
+          const fallback = await fallbackQuery.maybeSingle();
+          data = fallback.data as typeof data;
+          fetchError = fallback.error;
+        }
 
         if (fetchError) {
           throw fetchError;
@@ -80,6 +81,18 @@ export default function ToolDetails() {
         }
 
         setTool(data);
+
+        // Real reviews from the web (tool_reviews table, keyed by slug)
+        try {
+          const { data: reviewData } = await supabase
+            .from('tool_reviews')
+            .select('id, author, source, source_url, rating, summary')
+            .eq('tool_slug', data.slug || normalizedSlug)
+            .order('created_at', { ascending: true });
+          if (reviewData) setReviews(reviewData as Review[]);
+        } catch {
+          // Reviews table may not exist yet
+        }
 
         // Track tool view in localStorage for recommendations
         try {
@@ -304,10 +317,29 @@ export default function ToolDetails() {
             )}
           </section>
 
+          {(tool.pricing_details || tool.specifications) && (
+            <section className="details-section">
+              <h2 className="section-subtitle-heading">Pricing &amp; Plans</h2>
+              <p style={{ fontWeight: 700, marginBottom: '0.5rem' }}>{tool.pricing}</p>
+              {tool.pricing_details && <p className="text-muted">{tool.pricing_details}</p>}
+              {tool.specifications && Object.keys(tool.specifications).length > 0 && (
+                <>
+                  <h2 className="section-subtitle-heading" style={{ marginTop: '1.25rem' }}>Specifications</h2>
+                  {Object.entries(tool.specifications).map(([key, value]) => (
+                    <div className="fact-row" key={key}>
+                      <span className="fact-label">{key}:</span>
+                      <span className="fact-value">{value}</span>
+                    </div>
+                  ))}
+                </>
+              )}
+            </section>
+          )}
+
           {/* Reviews Section */}
           <section className="details-section reviews-section">
             <div className="section-header-flex">
-              <h2 className="section-subtitle-heading">Community Reviews</h2>
+              <h2 className="section-subtitle-heading">Reviews from the Web</h2>
               <button
                 type="button"
                 className="btn-outline-sm"
@@ -371,18 +403,27 @@ export default function ToolDetails() {
             )}
 
             <div className="reviews-list">
-              {reviews.map((rev) => (
+              {reviews.length === 0 ? (
+                <p className="text-muted">No published reviews collected for this tool yet.</p>
+              ) : reviews.map((rev) => (
                 <div key={rev.id} className="review-card">
                   <div className="review-header">
                     <div className="review-author-info">
                       <span className="review-author">{rev.author}</span>
-                      <span className="review-date">{rev.date}</span>
+                      {rev.source && <span className="review-date">via {rev.source}</span>}
                     </div>
-                    <div className="review-stars">
-                      {'★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating)}
-                    </div>
+                    {rev.rating !== null && rev.rating !== undefined && (
+                      <div className="review-stars">
+                        {'★'.repeat(Math.round(rev.rating)) + '☆'.repeat(5 - Math.round(rev.rating))}
+                      </div>
+                    )}
                   </div>
-                  <p className="review-comment">{rev.comment}</p>
+                  <p className="review-comment">{rev.summary}</p>
+                  {rev.source_url && (
+                    <a href={rev.source_url} target="_blank" rel="noopener noreferrer" className="fact-value-link">
+                      Read original review ↗
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
