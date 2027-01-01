@@ -35,7 +35,7 @@ export default function SupabaseTools({
           .from('ai_tools')
           .select('id, name, slug, description, category, pricing, website_url, logo_url, features, ai_score, status, created_at')
           .eq('status', 'published')
-          .order('ai_score', { ascending: false });
+          .order('ai_score', { ascending: false, nullsFirst: false });
 
         if (fetchError) {
           throw fetchError;

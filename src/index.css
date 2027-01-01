@@ -77,3 +77,29 @@ a {
 button {
   font-family: inherit;
 }
+
+/* Neo-brutalist theme base: white background, blue hard shadows */
+:root {
+  --text: #333333;
+  --text-h: #111111;
+  --text-muted: #555555;
+  --bg: #ffffff;
+  --bg-subtle: #eff6ff;
+  --card-bg: #ffffff;
+  --border: #111111;
+  --border-hover: #111111;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-light: #dbeafe;
+  --accent-bg: #eff6ff;
+  --accent-border: #111111;
+  --shadow-sm: 4px 4px 0 #2563eb;
+  --shadow-md: 6px 6px 0 #2563eb;
+  --shadow-lg: 8px 8px 0 #2563eb;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-full: 0;
+  background-color: #ffffff;
+}
+body { background-color: #ffffff; }
